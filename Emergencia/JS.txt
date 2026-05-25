@@ -1,0 +1,256 @@
+Perfeito — isso aqui é exatamente o que pode te salvar na prova. Vou te dar um **“kit de alterações prováveis no index.js”**, bem direto, com o que o professor mais costuma pedir.
+
+---
+
+# 🟢 1. MUDAR PORTA (MUITO COMUM)
+
+## ✔ padrão:
+
+```js id="a1"
+app.listen(3000)
+```
+
+## ✔ pode mudar para:
+
+```js id="a2"
+app.listen(80)
+```
+
+ou:
+
+```js id="a3"
+app.listen(3000, () => {
+  console.log("rodando");
+});
+```
+
+---
+
+# 🟢 2. MUDAR BANCO OU COLEÇÃO
+
+## ✔ banco:
+
+```js id="a4"
+db = client.db("teste");
+```
+
+pode virar:
+
+```js id="a5"
+db = client.db("concessionaria");
+```
+
+---
+
+## ✔ coleção:
+
+```js id="a6"
+db.collection("usuarios")
+```
+
+pode virar:
+
+```js id="a7"
+db.collection("carros")
+```
+
+---
+
+# 🟢 3. CREATE (INSERIR DADOS)
+
+## ✔ usado no POST:
+
+```js id="a8"
+insertOne()
+```
+
+### exemplo:
+
+```js id="a9"
+await db.collection("carros").insertOne(req.body);
+```
+
+---
+
+# 🟢 4. READ (LISTAR DADOS)
+
+```js id="b1"
+find().toArray()
+```
+
+### exemplo:
+
+```js id="b2"
+const dados = await db.collection("carros").find().toArray();
+res.json(dados);
+```
+
+---
+
+# 🟡 5. UPDATE (MUITO PROVÁVEL DE CAIR)
+
+## ✔ estrutura básica:
+
+```js id="b3"
+updateOne(filtro, atualização)
+```
+
+---
+
+## ✔ exemplo simples:
+
+```js id="b4"
+await db.collection("carros").updateOne(
+  { modelo: "Civic" },
+
+  { $set: { ano: 2025 } }
+);
+```
+
+---
+
+## ✔ versão mais comum de prova:
+
+```js id="b5"
+app.put("/carros", async (req, res) => {
+  await db.collection("carros").updateOne(
+    { modelo: req.body.modelo },
+    { $set: req.body }
+  );
+
+  res.json({ mensagem: "Atualizado" });
+});
+```
+
+---
+
+# 🟥 6. DELETE (MUITO PROVÁVEL DE CAIR)
+
+## ✔ estrutura básica:
+
+```js id="b6"
+deleteOne()
+```
+
+---
+
+## ✔ exemplo simples:
+
+```js id="b7"
+await db.collection("carros").deleteOne({
+  modelo: "Civic"
+});
+```
+
+---
+
+## ✔ versão de prova:
+
+```js id="b8"
+app.delete("/carros", async (req, res) => {
+  await db.collection("carros").deleteOne({
+    modelo: req.body.modelo
+  });
+
+  res.json({ mensagem: "Removido" });
+});
+```
+
+---
+
+# 🟢 7. ROTAS (ENDPOINTS)
+
+O professor pode mudar nomes:
+
+## antes:
+
+```js id="b9"
+app.post("/dados")
+```
+
+## depois:
+
+```js id="c1"
+app.post("/carros")
+```
+
+ou:
+
+```js id="c2"
+app.post("/usuarios")
+```
+
+---
+
+# 🟢 8. JSON (CORPO DO FORMULÁRIO)
+
+Você pode ver isso:
+
+```js id="c3"
+req.body
+```
+
+E pode mudar os campos:
+
+```js id="c4"
+{
+  marca,
+  modelo,
+  ano
+}
+```
+
+---
+
+# 🟢 9. MUDANÇA MAIS IMPORTANTE (PROVA)
+
+## ❗ isso aqui muda MUITO:
+
+### antes:
+
+```js id="c5"
+{ nome }
+```
+
+### depois (atividade carros):
+
+```js id="c6"
+{ marca, modelo, ano, qtde_disponivel }
+```
+
+---
+
+# 🟢 10. RESUMO DO QUE VOCÊ PRECISA SABER (DECORA ISSO)
+
+## ✔ básico obrigatório:
+
+* `insertOne` → criar
+* `find` → listar
+
+## ✔ provável na prova:
+
+* `updateOne` → atualizar
+* `deleteOne` → remover
+
+---
+
+# 🔥 FRASE SIMPLES PRA VOCÊ NÃO TRAVAR
+
+> “CRUD no MongoDB sempre segue: insertOne, find, updateOne, deleteOne.”
+
+---
+
+# 🧠 O MAIS IMPORTANTE PRA SUA PROVA HOJE
+
+Se você lembrar só disso aqui, você se vira:
+
+```txt id="c7"
+CREATE → insertOne
+READ → find
+UPDATE → updateOne
+DELETE → deleteOne
+```
+
+---
+
+Se quiser, posso agora te montar um **“index.js pronto de prova (carros)” já com tudo CRUD completo e comentado pra você só decorar e adaptar”.

@@ -1,0 +1,196 @@
+Boa — vou te deixar isso como um **“bloco de notas de emergência”**, direto pra você copiar e usar na prova.
+
+---
+
+# 🟢 📌 GUIA DE EMERGÊNCIA — NODE + EXPRESS + MONGODB (PROVA)
+
+## ✔ 1. CRIAR PROJETO (SE FOR DO ZERO)
+
+```bash id="a1"
+mkdir teste_servidor
+cd teste_servidor
+npm init -y
+```
+
+---
+
+## ✔ 2. INSTALAR DEPENDÊNCIAS
+
+```bash id="a2"
+npm install express mongodb
+```
+
+---
+
+## ✔ 3. ESTRUTURA DO PROJETO
+
+```
+teste_servidor/
+│
+├── index.js
+├── package.json
+└── public/
+    ├── index.html
+    └── style.css
+```
+
+---
+
+## ✔ 4. ONDE COLOCAR A STRING DO MONGODB
+
+👉 SEMPRE dentro do `index.js`
+
+```js id="a3"
+const uri = "SUA_STRING_DO_MONGODB_AQUI";
+```
+
+---
+
+## 🧠 COMO A STRING FICA (EXEMPLO)
+
+```txt id="a4"
+mongodb+srv://usuario:senha@cluster.mongodb.net/banco
+```
+
+---
+
+# 🟢 5. CASOS POSSÍVEIS DO MONGODB
+
+---
+
+## ✔ CASO 1 — PROFESSOR DÁ O CLUSTER (MAIS FÁCIL)
+
+Você só cola:
+
+```js id="a5"
+const uri = "mongodb+srv://usuario:senha@cluster.mongodb.net/teste";
+```
+
+✔ pronto
+
+---
+
+## ✔ CASO 2 — USAR SEU PRÓPRIO CLUSTER
+
+Você precisa:
+
+### 🔹 1. Criar conta no MongoDB Atlas
+
+[https://cloud.mongodb.com](https://cloud.mongodb.com)
+
+### 🔹 2. Criar cluster FREE
+
+### 🔹 3. Criar usuário
+
+* user
+* senha
+
+### 🔹 4. Liberar IP
+
+```
+0.0.0.0/0
+```
+
+### 🔹 5. Copiar string
+
+Depois usa:
+
+```js id="a6"
+const uri = "mongodb+srv://USUARIO:SENHA@cluster.mongodb.net/teste";
+```
+
+---
+
+## ✔ CASO 3 — NÃO TEM CLUSTER PRONTO (PLANO DE EMERGÊNCIA)
+
+👉 você SEMPRE cria um no Atlas (mesmo na prova)
+
+PASSO A PASSO:
+
+1. entrar no Atlas
+2. Create Cluster (FREE)
+3. Database Access → criar usuário
+4. Network Access → liberar IP
+5. Connect → copiar string
+
+---
+
+# 🟢 6. CÓDIGO DO SERVIDOR (BASE)
+
+```js id="a7"
+const express = require("express");
+const { MongoClient } = require("mongodb");
+
+const app = express();
+app.use(express.json());
+app.use(express.static("public"));
+
+const uri = "COLE_A_STRING_AQUI";
+const client = new MongoClient(uri);
+
+let db;
+
+async function conectar() {
+  await client.connect();
+  db = client.db("teste");
+  console.log("MongoDB conectado");
+}
+
+conectar();
+
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/public/index.html");
+});
+
+app.post("/dados", async (req, res) => {
+  const result = await db.collection("dados").insertOne(req.body);
+  res.json(result);
+});
+
+app.get("/dados", async (req, res) => {
+  const dados = await db.collection("dados").find().toArray();
+  res.json(dados);
+});
+
+app.listen(3000, () => {
+  console.log("Servidor rodando");
+});
+```
+
+---
+
+# 🟢 7. COMO RODAR (PASSO FINAL)
+
+```bash id="a8"
+npm install
+node index.js
+```
+
+---
+
+# 🟢 8. TESTAR NO NAVEGADOR
+
+```
+http://localhost:3000
+```
+
+---
+
+# 🧠 RESUMO PARA DECORAR (MUITO IMPORTANTE)
+
+```txt id="a9"
+1. npm install
+2. colocar string MongoDB no index.js
+3. node index.js
+4. abrir localhost:3000
+```
+
+---
+
+# 🔥 FRASE FINAL PRA PROVA
+
+> “MongoDB Atlas é acessado via string de conexão dentro do código Node.js, não precisa instalação local.”
+
+---
+
+Se quiser, posso agora te dar uma versão ainda mais curta tipo **“cola mental de 10 linhas pra decorar antes de entrar na prova”**.
